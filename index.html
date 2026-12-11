@@ -2968,14 +2968,21 @@
           </div>
           <div class="form-group">
             <label for="service">Service / Message *</label>
-            <select id="service" name="description">
+            <select id="service" name="description" required>
               <option value="SEO">SEO</option>
               <option value="Meta Ads">Meta Ads</option>
               <option value="Google Ads">Google Ads</option>
               <option value="Social Media">Social Media Marketing</option>
               <option value="Website / Shopify">Website / Shopify Development</option>
               <option value="GMB & Local SEO">GMB &amp; Local SEO</option>
+              <option value="Other">Other</option>
             </select>
+          </div>
+
+          <!-- Other select karne par hi open hoga aur required rahega -->
+          <div class="form-group" id="otherCommentGroup" style="display: none;">
+            <label for="otherComment">Please specify your requirement *</label>
+            <textarea id="otherComment" name="otherComment" rows="3" placeholder="Write your message or custom service details..."></textarea>
           </div>
           <button type="submit" class="btn btn-dark btn-full" id="contactSubmitBtn">Get My Free Growth Audit &rarr;</button>
           <p class="modal-status" id="contactStatusMsg"></p>
@@ -3579,6 +3586,25 @@
         true
       );
     });
+
+    // Toggle "Other" Comment Box + Required Attribute
+const serviceSelect = document.getElementById('service');
+const otherCommentGroup = document.getElementById('otherCommentGroup');
+const otherCommentInput = document.getElementById('otherComment');
+
+if (serviceSelect && otherCommentGroup && otherCommentInput) {
+  serviceSelect.addEventListener('change', () => {
+    if (serviceSelect.value === 'Other') {
+      otherCommentGroup.style.display = 'block';
+      otherCommentInput.setAttribute('required', 'required');
+      otherCommentInput.focus();
+    } else {
+      otherCommentGroup.style.display = 'none';
+      otherCommentInput.removeAttribute('required');
+      otherCommentInput.value = '';
+    }
+  });
+}
 
     // B) Bottom Contact Form -> Saves to 'Contact_Us_Leads' Sheet Tab
     const contactSectionForm = document.getElementById('contactSectionForm');
