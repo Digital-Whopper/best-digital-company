@@ -2102,6 +2102,104 @@
         font-size: 15px;
       }
     }
+
+/* GOOGLE REVIEWS - RESPONSIVE CAROUSEL FIX */
+
+.google-reviews-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+}
+
+.g-carousel-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.g-carousel-viewport {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.g-carousel-viewport::-webkit-scrollbar {
+    display: none;
+}
+
+.g-cards-track {
+    display: flex;
+    align-items: stretch;
+    gap: 18px;
+    width: 100%;
+}
+
+.g-cards-track .g-review-card {
+    flex: 0 0 calc((100% - 36px) / 3);
+    min-width: 0;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+}
+
+.g-nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background 0.2s ease;
+}
+.g-nav-btn:hover {
+    background: #C8FF00;
+    border-color: #C8FF00;
+    color: #0E0F0C;
+}
+.g-nav-btn.prev {
+    left: -16px;
+}
+.g-nav-btn.next {
+    right: -16px;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 960px) {
+    .google-reviews-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .g-cards-track .g-review-card {
+        flex: 0 0 calc((100% - 18px) / 2);
+    }
+    .g-nav-btn {
+        display: flex;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .g-cards-track .g-review-card {
+        flex: 0 0 100%;
+    }
+    .g-nav-btn {
+        width: 30px;
+        height: 30px;
+    }
+    .g-nav-btn.prev {
+        left: -12px;
+    }
+    .g-nav-btn.next {
+        right: -12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .g-carousel-viewport {
+        scroll-behavior: auto;
+    }
+}
+
   </style>
 </head>
 <body>
@@ -2709,7 +2807,7 @@
   </section>
 
   <!-- 13. 05 / CLIENT EXPERIENCES (REVIEWS ONLY) -->
-  <section id="reviews" class="section section-white border-top">
+  <!-- <section id="reviews" class="section section-white border-top">
     <div class="container">
       <div class="section-header-flex">
         <div>
@@ -2787,8 +2885,128 @@
         </div>
       </div>
     </div>
-  </section>
+  </section> -->
 
+  <!-- 13. 05 / CLIENT EXPERIENCES (SINGLE-LINE 5-REVIEW CAROUSEL) -->
+  <section id="reviews" class="section section-white border-top">
+    <div class="container">
+      <div class="section-header-flex">
+        <div>
+          <span class="section-tag">05 / CLIENT EXPERIENCES</span>
+          <h2>What Do Our Clients Say on Google?</h2>
+          <p class="section-lead-text">98 businesses have reviewed Digital Whopper on Google. Here's what a few of them worked with us on.</p>
+        </div>
+        <a href="https://www.google.com/search?q=Digital+Whopper+Jaipur+reviews" target="_blank" rel="noopener" class="btn btn-outline-dark">Read all reviews on Google &#8599;</a>
+      </div>
+
+      <div class="google-reviews-layout">
+        <div class="g-summary-col">
+          <div class="g-excellent">EXCELLENT</div>
+          <div class="g-stars-row">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="g-based">Based on <strong>98 reviews</strong></div>
+          <div class="g-wordmark">
+            <span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span>
+          </div>
+        </div>
+
+        <div class="g-carousel-wrapper">
+          <button type="button" class="g-nav-btn prev" id="revPrevBtn" aria-label="Previous Review">&#8249;</button>
+
+          <div class="g-carousel-viewport">
+            <div class="g-cards-track" id="googleReviewCards">
+              <!-- REVIEW 1 -->
+              <div class="g-review-card">
+                <div class="g-card-top">
+                  <div class="g-user">
+                    <div class="g-avatar-circle blue-bg">LB</div>
+                    <div>
+                      <strong>Lavisha Bhawnani</strong>
+                      <span>3 months ago</span>
+                    </div>
+                  </div>
+                  <span class="g-mini-icon">G</span>
+                </div>
+                <div class="g-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="verified-tick">&#10004;</span></div>
+                <p class="g-card-body">I reached out to Digital Whopper for SEO services for my jewellery website, and I’m really impressed with the results. What they commit, they actually deliver. The team is very cooperative, professional, and transparent...</p>
+                <a href="https://www.google.com/search?q=Digital+Whopper+Jaipur+reviews" target="_blank" rel="noopener" class="g-read-more">Read more</a>
+              </div>
+
+              <!-- REVIEW 2 -->
+              <div class="g-review-card">
+                <div class="g-card-top">
+                  <div class="g-user">
+                    <div class="g-avatar-circle teal-bg">AJ</div>
+                    <div>
+                      <strong>Arun Jonwal</strong>
+                      <span>3 months ago</span>
+                    </div>
+                  </div>
+                  <span class="g-mini-icon">G</span>
+                </div>
+                <div class="g-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="verified-tick">&#10004;</span></div>
+                <p class="g-card-body">I came to Digital Whopper when my ROAS was struggling, and they helped me improve it with the right strategy...</p>
+                <a href="https://www.google.com/search?q=Digital+Whopper+Jaipur+reviews" target="_blank" rel="noopener" class="g-read-more">Read more</a>
+              </div>
+
+              <!-- REVIEW 3 -->
+              <div class="g-review-card">
+                <div class="g-card-top">
+                  <div class="g-user">
+                    <div class="g-avatar-circle dark-bg">SG</div>
+                    <div>
+                      <strong>Shivraj Gurjar</strong>
+                      <span>3 months ago</span>
+                    </div>
+                  </div>
+                  <span class="g-mini-icon">G</span>
+                </div>
+                <div class="g-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="verified-tick">&#10004;</span></div>
+                <p class="g-card-body">I needed a Shopify website for my business and was looking for someone who could make it properly without making things too complicated. I contacted Digital Whopper and had a really good experience with their team...</p>
+                <a href="https://www.google.com/search?q=Digital+Whopper+Jaipur+reviews" target="_blank" rel="noopener" class="g-read-more">Read more</a>
+              </div>
+
+              <!-- REVIEW 4 (ADDED) -->
+              <div class="g-review-card">
+                <div class="g-card-top">
+                  <div class="g-user">
+                    <div class="g-avatar-circle blue-bg">NK</div>
+                    <div>
+                      <strong>Nitin Khandelwal</strong>
+                      <span>2 months ago</span>
+                    </div>
+                  </div>
+                  <span class="g-mini-icon">G</span>
+                </div>
+                <div class="g-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="verified-tick">&#10004;</span></div>
+                <p class="g-card-body">Our Meta and Google ad campaigns became much more profitable within weeks. Clear monthly lead numbers and zero fluff from the Malviya Nagar team...</p>
+                <a href="https://www.google.com/search?q=Digital+Whopper+Jaipur+reviews" target="_blank" rel="noopener" class="g-read-more">Read more</a>
+              </div>
+
+              <!-- REVIEW 5 (ADDED) -->
+              <div class="g-review-card">
+                <div class="g-card-top">
+                  <div class="g-user">
+                    <div class="g-avatar-circle teal-bg">PS</div>
+                    <div>
+                      <strong>Pooja Sharma</strong>
+                      <span>1 month ago</span>
+                    </div>
+                  </div>
+                  <span class="g-mini-icon">G</span>
+                </div>
+                <div class="g-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="verified-tick">&#10004;</span></div>
+                <p class="g-card-body">Great local SEO and Google Business Profile support in Jaipur. Patient enquiries and calls from Google Maps went up noticeably...</p>
+                <a href="https://www.google.com/search?q=Digital+Whopper+Jaipur+reviews" target="_blank" rel="noopener" class="g-read-more">Read more</a>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="g-nav-btn next" id="revNextBtn" aria-label="Next Review">&#8250;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  
   <!-- 14. INDUSTRIES SECTION -->
   <section id="industries" class="section section-light border-top">
     <div class="container">
